@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsip Lima Serangkai</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--ink:#151916;--mute:#666d68;--line:#e2e3dd;--green:#1f5c4a;--soft:#e9efe9;color-scheme:light}
+:root[data-theme=dark]{--bg:#121614;--card:#1b211e;--ink:#eef0ec;--mute:#9ca59f;--line:#2d3531;--green:#7fc4a8;--soft:#19221e;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.05}
+h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;padding:14px 0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700}
+nav{display:flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:99px}
+nav a{padding:5px 14px;border-radius:99px;font-size:.88rem}
+nav a.on,nav a:hover{background:var(--soft)}
+.btn{display:inline-block;padding:11px 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.88rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.hero{text-align:center;padding:56px 0 0}
+h1{font-size:clamp(3rem,9vw,6.8rem)}
+h1 i{display:block}
+.lead{max-width:560px;margin:18px auto 24px;color:var(--mute)}
+.stage{position:relative;margin-top:44px}
+.photo{position:relative;overflow:hidden;background:linear-gradient(150deg,#315f50,#9db9a8 55%,#d9d2bd);display:grid;place-items:center;color:#fff;font-size:.8rem;text-align:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage>.photo{height:clamp(320px,52vw,540px);border-radius:32px}
+.float{position:absolute;z-index:2;text-align:left;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(10px);box-shadow:0 14px 36px #0002;max-width:210px;font-size:.85rem;transition:translate .3s ease-out}
+.float b{display:block}
+.f1{left:-14px;top:50px;rotate:-6deg}.f2{right:-14px;top:130px;rotate:5deg}
+.stats{position:relative;z-index:3;margin:-52px auto 0;width:90%;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:22px;padding:18px;box-shadow:0 18px 40px #0001}
+.stats b{display:block;font:2.2rem/1 'Instrument Serif',Georgia,serif;color:var(--green)}
+.stats span{font-size:.8rem;color:var(--mute)}
+section{padding:100px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.head p{max-width:420px;color:var(--mute)}
+.members{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 10px 18px;transition:transform .3s,rotate .3s}
+.member:nth-child(even){margin-top:30px}
+.member:hover{transform:translateY(-8px);rotate:-1.5deg}
+.member .photo{aspect-ratio:3/4;border-radius:14px;border-bottom:6px solid var(--c)}
+.member h3{font-size:1.6rem;margin:12px 6px 0}
+.member p,.member small{display:block;margin:6px 6px 0;font-size:.85rem}
+.member small{color:var(--mute)}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin:12px 6px 0}
+.links a,.chip{font-size:.78rem;padding:4px 12px;border:1px solid var(--line);border-radius:99px}
+.links a:hover,.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.event{text-align:left;display:flex;flex-direction:column;gap:12px}
+.event .photo{width:100%;aspect-ratio:4/3;border-radius:20px}
+.event img{transition:scale .5s}.event:hover img{scale:1.06}
+.event h3{font-size:1.7rem}
+.event small,.event p{display:block;color:var(--mute);font-size:.85rem}
+.event:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+.event:first-child h3{font-size:clamp(2rem,4vw,3rem)}
+footer{margin-top:110px;padding:56px 0;background:var(--soft);text-align:center}
+footer p{color:var(--mute);margin:10px 0 22px}
+dialog{margin:auto;width:min(900px,94vw);border:0;border-radius:24px;background:var(--card);color:var(--ink);padding:14px}
+dialog::backdrop{background:#000c}
+dialog .photo{height:min(60vh,560px);border-radius:14px;background:#111}
+dialog .photo img{object-fit:contain}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.js .rv{opacity:0;translate:0 24px;transition:.7s}.js .rv.in{opacity:1;translate:0}
+@media(max-width:960px){.members{grid-template-columns:repeat(3,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.members{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.member{flex:0 0 74%;scroll-snap-align:center;margin-top:0!important}
+.gallery,.event:first-child{grid-template-columns:1fr}.event:first-child{gap:12px}.stats{grid-template-columns:1fr 1fr;gap:14px}.float{display:none}header .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#beranda">Lima Serangkai</a>
+  <nav><a href="#beranda">Beranda</a><a href="#anggota">Anggota</a><a href="#galeri">Galeri</a></nav>
+  <div><button class="chip" id="tema">Mode gelap</button> <button class="btn" id="acak">Kenangan acak</button></div>
+</div></header>
+
+<main class="wrap">
+<div class="hero" id="beranda">
+  <h1>Lima kepala, <i>satu cerita.</i></h1>
+  <p class="lead">Halo, selamat datang di rumah kecil kami. Di sini tersimpan perjalanan, obrolan sampai larut, dan hal-hal receh yang ternyata paling kami ingat. Arsip ini kami buat supaya sejauh apa pun nanti, kami selalu punya tempat untuk pulang.</p>
+  <a class="btn" href="#galeri">Buka galeri</a> <a class="btn ghost" href="#anggota">Kenalan dulu</a>
+  <div class="stage">
+    <div class="photo" id="utama">Taruh foto bareng di foto/bersama.jpg</div>
+    <div class="float f1"><b>Selalu ada kursi kosong</b>buat yang datang telat.</div>
+    <div class="float f2"><b id="ultahNama"></b><span id="ultahHari"></span></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</div>
+
+<section id="anggota">
+  <div class="head"><h2>Orang-orangnya</h2><p>Berbeda isi kepala, sama-sama susah diajak kumpul tepat waktu.</p></div>
+  <div class="members" id="members"></div>
+</section>
+
+<section id="galeri">
+  <div class="head"><h2>Jejak kegiatan</h2><p>Klik salah satu cerita untuk melihat semua fotonya.</p></div>
+  <div class="tools" id="filter"></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+</main>
+
+<footer><h2>Sampai kumpul berikutnya.</h2><p>Arsip ini akan terus bertambah selama kita masih saling mengabari.</p><a class="btn" href="#beranda">Kembali ke atas</a></footer>
+
+<dialog id="lb" aria-label="Detail kegiatan">
+  <div class="photo" id="lbFoto"></div>
+  <h3 id="lbJudul" style="font-size:2rem;margin-top:12px"></h3>
+  <small id="lbInfo"></small><p id="lbCerita"></p>
+  <div class="bar"><button class="chip" id="prev">Sebelumnya</button><span id="lbNo"></span><button class="chip" id="next">Berikutnya</button><button class="btn" id="tutup">Tutup</button></div>
+</dialog>
+
+<script>
+/* ===== UBAH DATA DI SINI ===== */
+const anggota = [
+ {nama:"Sigit Pratama", lahir:"2006-03-21", kata:"Yang penting kumpul dulu, rencana belakangan.", warna:"#b9a7f5", foto:"anggota_img/sigit.jpeg", sosmed:{Instagram:"https://www.instagram.com/sigitpratama804?bqrl=MW5jN2lkcTlwbGR5eg=="}},
+ {nama:"Alpiansah Maulana", lahir:"2007-02-09", kata:"Jangan pernah merasa tertinggal hanya karena melihat orang lain sudah lebih dulu berhasil. Setiap orang punya waktunya masing-masing. Teruslah berjalan, meskipun pelan, karena yang terpenting bukan seberapa cepat kamu sampai, tetapi seberapa kuat kamu bertahan", warna:"#d6f26b", foto:"anggota_img/alpin.jpeg", sosmed:{Instagram:"https://www.instagram.com/maulana.alpiansah?dmpr=MThramowM2ZtcXVqag=="}},
+ {nama:"Muhammad Daris Ghifari", lahir:"2007-11-07", kata:"Semoga pertemanan ini tetap terjalin, meskipun kita sedang berada pada jalur perjuangan masing-masing", warna:"#ffb27a", foto:"anggota_img/daris_wajah.jpg.jpeg", sosmed:{Instagram:"https://www.instagram.com/drwss77?evlk=MTduNWo1eWo2b2VoYg=="}},
+ {nama:"Diyas Anggara", lahir:"2007-08-30", kata:"Semoga grup ini tidak pernah jadi sunyi.", warna:"#8fd3f4", foto:"foto/anggota4.jpg", sosmed:{Instagram:"https://www.instagram.com/anggara.6790?knvt=NDRkdmtjcDlzbTA4 "}},
+ {nama:"Syamil Roja Nurhidayahtulloh", lahir:"2007-12-27", kata:"Terima kasih sudah jadi rumah kedua.", warna:"#f59bb0", foto:"foto/anggota5.jpg", sosmed:{Instagram:"https://www.instagram.com/symil_roj?jplx=dnRmbWx0anNndm52"}}
+];
+/* Tambah kegiatan cukup dengan menambah satu blok. "foto" boleh berisi banyak file. */
+const kegiatan = [
+ {judul:"Liburan ke pantai", tgl:"2026-07-18", lokasi:"Nama pantai", jenis:"Liburan", cerita:"Berangkat kesiangan, pulang kemalaman, dan tetap jadi hari terbaik tahun itu.", foto:["foto/pantai1.jpg","foto/pantai2.jpg","foto/pantai3.jpg"]},
+ {judul:"Buka puasa bersama", tgl:"2026-03-07", lokasi:"Rumah salah satu anggota", jenis:"Makan", cerita:"Menu sederhana, obrolannya panjang.", foto:["foto/bukber1.jpg","foto/bukber2.jpg"]},
+ {judul:"Mendaki pertama", tgl:"2025-10-12", lokasi:"Nama gunung", jenis:"Liburan", cerita:"Banyak mengeluh di jalan, diam semua waktu sampai puncak.", foto:["foto/daki1.jpg","foto/daki2.jpg"]},
+ {judul:"Futsal malam Minggu", tgl:"2025-08-23", lokasi:"Lapangan futsal", jenis:"Olahraga", cerita:"Skor tidak penting, apalagi buat tim yang kalah.", foto:["foto/futsal1.jpg"]},
+ {judul:"Nongkrong sampai subuh", tgl:"2025-05-03", lokasi:"Warung kopi", jenis:"Makan", cerita:"Niatnya satu jam saja.", foto:["foto/kopi1.jpg"]}
+];
+/* ============================= */
+
+const $ = id => document.getElementById(id);
+const tanggal = d => new Date(d+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+const gambar = (src,alt) => `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.remove()">`;
+kegiatan.sort((a,b)=>b.tgl.localeCompare(a.tgl));
+
+$("utama").insertAdjacentHTML("beforeend",gambar("foto/bersama.jpg","Foto bersama"));
+$("members").innerHTML = anggota.map(a=>`<article class="member rv" style="--c:${a.warna}">
+ <div class="photo">${a.foto}${gambar(a.foto,a.nama)}</div><h3>${a.nama}</h3><small>Lahir ${tanggal(a.lahir)}</small><p>“${a.kata}”</p>
+ <div class="links">${Object.entries(a.sosmed).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</div></article>`).join("");
+
+$("stats").innerHTML = [[anggota.length,"anggota"],[kegiatan.length,"kegiatan"],[kegiatan.reduce((n,k)=>n+k.foto.length,0),"foto tersimpan"],[kegiatan.at(-1).tgl.slice(0,4),"awal arsip"]]
+ .map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
+
+/* Hitung mundur ulang tahun terdekat */
+const hariIni = new Date(); hariIni.setHours(0,0,0,0);
+const dekat = anggota.map(a=>{
+  const [,m,d]=a.lahir.split("-").map(Number);
+  let t=new Date(hariIni.getFullYear(),m-1,d);
+  if(t<hariIni) t.setFullYear(t.getFullYear()+1);
+  return {nama:a.nama,sisa:Math.round((t-hariIni)/864e5)};
+}).sort((a,b)=>a.sisa-b.sisa)[0];
+$("ultahNama").textContent = "Ultah "+dekat.nama;
+$("ultahHari").textContent = dekat.sisa ? dekat.sisa+" hari lagi, siapkan kuenya." : "Hari ini! Ucapkan sekarang.";
+
+/* Galeri dan filter */
+let aktif="Semua", album, no=0;
+function tampil(){
+  $("gallery").innerHTML = kegiatan.map((k,i)=>aktif!=="Semua"&&k.jenis!==aktif?"":`<button class="event" data-i="${i}">
+   <span class="photo">${k.foto[0]}${gambar(k.foto[0],k.judul)}</span>
+   <span><h3>${k.judul}</h3><small>${tanggal(k.tgl)}, ${k.lokasi}</small><p>${k.cerita}</p><small>${k.jenis}, ${k.foto.length} foto</small></span></button>`).join("");
+}
+$("filter").innerHTML = ["Semua",...new Set(kegiatan.map(k=>k.jenis))].map(j=>`<button class="chip" aria-pressed="${j===aktif}">${j}</button>`).join("");
+$("filter").onclick = e=>{
+  if(!e.target.matches("button")) return;
+  aktif=e.target.textContent;
+  [...$("filter").children].forEach(b=>b.setAttribute("aria-pressed",b===e.target));
+  tampil();
+};
+tampil();
+
+/* Lightbox */
+function isiFoto(){
+  const src=album.foto[no];
+  $("lbFoto").innerHTML = src+gambar(src,album.judul);
+  $("lbNo").textContent = `${no+1} / ${album.foto.length}`;
+}
+function buka(k,i=0){
+  album=k; no=i;
+  $("lbJudul").textContent=k.judul;
+  $("lbInfo").textContent=`${tanggal(k.tgl)}, ${k.lokasi}`;
+  $("lbCerita").textContent=k.cerita;
+  isiFoto(); $("lb").showModal();
+}
+const geser = s => { no=(no+s+album.foto.length)%album.foto.length; isiFoto(); };
+$("gallery").onclick = e=>{ const b=e.target.closest(".event"); if(b) buka(kegiatan[b.dataset.i]); };
+$("acak").onclick = ()=>{ const k=kegiatan[Math.random()*kegiatan.length|0]; buka(k,Math.random()*k.foto.length|0); };
+$("prev").onclick=()=>geser(-1); $("next").onclick=()=>geser(1); $("tutup").onclick=()=>$("lb").close();
+$("lb").onclick = e=>{ if(e.target===$("lb")) $("lb").close(); };
+$("lb").onkeydown = e=>{ if(e.key==="ArrowLeft") geser(-1); if(e.key==="ArrowRight") geser(1); };
+let x0;
+$("lbFoto").ontouchstart = e=>x0=e.touches[0].clientX;
+$("lbFoto").ontouchend = e=>{ const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>50) geser(d<0?1:-1); };
+
+/* Mode gelap */
+function setTema(gelap){
+  document.documentElement.dataset.theme=gelap?"dark":"light";
+  $("tema").textContent=gelap?"Mode terang":"Mode gelap";
+}
+setTema(matchMedia("(prefers-color-scheme: dark)").matches);
+$("tema").onclick=()=>setTema(document.documentElement.dataset.theme!=="dark");
+
+/* Kartu melayang mengikuti kursor */
+document.querySelector(".stage").onmousemove = e=>{
+  document.querySelectorAll(".float").forEach((f,i)=>{
+    const s=i?-1:1;
+    f.style.translate=`${s*(e.clientX/innerWidth-.5)*24}px ${s*(e.clientY/innerHeight-.5)*24}px`;
+  });
+};
+
+/* Animasi muncul dan penanda menu aktif */
+if("IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  const muncul=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")));
+  document.querySelectorAll(".rv").forEach(el=>muncul.observe(el));
+  const menu=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting) document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id));
+  }),{rootMargin:"-40% 0px -55%"});
+  ["beranda","anggota","galeri"].forEach(id=>menu.observe($(id)));
+}
+</script>
+</body>
+</html>
