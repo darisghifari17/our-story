@@ -90,8 +90,8 @@ dialog .photo img{object-fit:contain}
   <p class="lead">Halo, selamat datang di rumah kecil kami. Di sini tersimpan perjalanan, obrolan sampai larut, dan hal-hal receh yang ternyata paling kami ingat. Arsip ini kami buat supaya sejauh apa pun nanti, kami selalu punya tempat untuk pulang.</p>
   <a class="btn" href="#galeri">Buka galeri</a> <a class="btn ghost" href="#anggota">Kenalan dulu</a>
   <div class="stage">
-    <div class="photo" id="utama">Taruh foto bareng di foto/bersama.jpg</div>
-    <div class="float f1"><b>Selalu ada kursi kosong</b>buat yang datang telat.</div>
+    <div class="photo" id="utama"><img src="/anggota_img/fotbar-tipis.png" alt=""></div>
+    <div class="float f1"><b>Kumpul dimana?</b>Rumah Sigit solusinya</div>
     <div class="float f2"><b id="ultahNama"></b><span id="ultahHari"></span></div>
   </div>
   <div class="stats" id="stats"></div>
@@ -123,17 +123,25 @@ dialog .photo img{object-fit:contain}
 const anggota = [
  {nama:"Sigit Pratama", lahir:"2006-03-21", kata:"Yang penting kumpul dulu, rencana belakangan.", warna:"#b9a7f5", foto:"anggota_img/sigit.jpeg", sosmed:{Instagram:"https://www.instagram.com/sigitpratama804?bqrl=MW5jN2lkcTlwbGR5eg=="}},
  {nama:"Alpiansah Maulana", lahir:"2007-02-09", kata:"Jangan pernah merasa tertinggal hanya karena melihat orang lain sudah lebih dulu berhasil. Setiap orang punya waktunya masing-masing. Teruslah berjalan, meskipun pelan, karena yang terpenting bukan seberapa cepat kamu sampai, tetapi seberapa kuat kamu bertahan", warna:"#d6f26b", foto:"anggota_img/alpin.jpeg", sosmed:{Instagram:"https://www.instagram.com/maulana.alpiansah?dmpr=MThramowM2ZtcXVqag=="}},
- {nama:"Muhammad Daris Ghifari", lahir:"2007-11-07", kata:"Semoga pertemanan ini tetap terjalin, meskipun kita sedang berada pada jalur perjuangan masing-masing", warna:"#ffb27a", foto:"anggota_img/daris_wajah.jpg.jpeg", sosmed:{Instagram:"https://www.instagram.com/drwss77?evlk=MTduNWo1eWo2b2VoYg=="}},
- {nama:"Diyas Anggara", lahir:"2007-08-30", kata:"Semoga grup ini tidak pernah jadi sunyi.", warna:"#8fd3f4", foto:"foto/anggota4.jpg", sosmed:{Instagram:"https://www.instagram.com/anggara.6790?knvt=NDRkdmtjcDlzbTA4 "}},
- {nama:"Syamil Roja Nurhidayahtulloh", lahir:"2007-12-27", kata:"Terima kasih sudah jadi rumah kedua.", warna:"#f59bb0", foto:"foto/anggota5.jpg", sosmed:{Instagram:"https://www.instagram.com/symil_roj?jplx=dnRmbWx0anNndm52"}}
+ {nama:"Muhammad Daris Ghifari", lahir:"2007-11-07", kata:"Terima kasih telah menjadi bagian dari lukisan indah dalam kanvas kehidupan ini, menghadirkan warna dan cerita yang kelak akan selalu kita kenang. Semoga ikatan persahabatan ini tak lekang oleh jarak maupun waktu, tetap tumbuh dan terjaga meski kita sibuk menapaki jalan masing-masing, mengejar mimpi di kota rantau yang berbeda.", warna:"#ffb27a", foto:"anggota_img/daris_wajah.jpg.jpeg", sosmed:{Instagram:"https://www.instagram.com/drwss77?evlk=MTduNWo1eWo2b2VoYg=="}},
+ {nama:"Diyas Anggara", lahir:"2007-05-04", kata:"Persahabatan bukan tentang seberapa sering bertemu, tapi seberapa dalam peduli.", warna:"#8fd3f4", foto:"anggota_img/diyas.jpeg", sosmed:{Instagram:"https://www.instagram.com/anggara.6790?knvt=NDRkdmtjcDlzbTA4 "}},
+ {nama:"Syamil Roja Nurhidayahtulloh", lahir:"2008-02-16", kata:"Meski kini kita menapaki jalan masing-masing di kota rantau yang berbeda, jarak tak pernah mengubah kenyataan bahwa kita pernah tumbuh bersama dalam satu cerita yang sama.", warna:"#f59bb0", foto:"anggota_img/syamil.jpeg", sosmed:{Instagram:"https://www.instagram.com/symil_roj?jplx=dnRmbWx0anNndm52"}}
 ];
 /* Tambah kegiatan cukup dengan menambah satu blok. "foto" boleh berisi banyak file. */
 const kegiatan = [
- {judul:"Liburan ke pantai", tgl:"2026-07-18", lokasi:"Nama pantai", jenis:"Liburan", cerita:"Berangkat kesiangan, pulang kemalaman, dan tetap jadi hari terbaik tahun itu.", foto:["foto/pantai1.jpg","foto/pantai2.jpg","foto/pantai3.jpg"]},
- {judul:"Buka puasa bersama", tgl:"2026-03-07", lokasi:"Rumah salah satu anggota", jenis:"Makan", cerita:"Menu sederhana, obrolannya panjang.", foto:["foto/bukber1.jpg","foto/bukber2.jpg"]},
- {judul:"Mendaki pertama", tgl:"2025-10-12", lokasi:"Nama gunung", jenis:"Liburan", cerita:"Banyak mengeluh di jalan, diam semua waktu sampai puncak.", foto:["foto/daki1.jpg","foto/daki2.jpg"]},
- {judul:"Futsal malam Minggu", tgl:"2025-08-23", lokasi:"Lapangan futsal", jenis:"Olahraga", cerita:"Skor tidak penting, apalagi buat tim yang kalah.", foto:["foto/futsal1.jpg"]},
- {judul:"Nongkrong sampai subuh", tgl:"2025-05-03", lokasi:"Warung kopi", jenis:"Makan", cerita:"Niatnya satu jam saja.", foto:["foto/kopi1.jpg"]}
+ {judul:"Foto Angkatan Legion", tgl:"2026-07-18", lokasi:"Lapangan SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Akhir cerita sebuah kisah SMA ditutup dengan sesi foto angkatan, kami kelas XII-8 pamit undur diri.", foto:["kegiatan_img/foto-angkatan-1.jpeg","kegiatan_img/foto-angkatan-2.jpeg","kegiatan_img/foto-angkatan-3.jpeg"]},
+ {judul:"Bazar Kelas 10", tgl:"2025-08-23", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Tolong beli dong kak", foto:["kegiatan_img/bazar-1.jpeg", "kegiatan_img/bazar-2.jpeg"]},
+ {judul:"Bagi Rapot Kelas 10", tgl:"2025-08-23", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Penutup kelas 10 loh ya", foto:["kegiatan_img/bagi-raport-10.jpeg"]},
+ {judul:"First Meet Wali Kelas 11", tgl:"2025-08-23", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Keliatannya sangar, tapi ternyata baik loh ya", foto:["kegiatan_img/first-meet11.jpeg"]},
+ {judul:"Projek P5", tgl:"2025-08-23", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Jangan lupa revisi proposal nya", foto:["kegiatan_img/projek-1.jpeg", "kegiatan_img/projek-2.jpeg","kegiatan_img/fotbar-1.jpeg"]},
+ {judul:"Hari Guru kelas 11", tgl:"2024-11-25", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Hari Guru merupakan suatu perayaan bagi kami untuk menghormati dan mengenang jasa yang sudah di berikan, pada perayaan ini kami melakukan sebuah perancangan yang lumayan matang sehingga projek hari guru ini dapat dinilai berhasil.", foto:["kegiatan_img/hari-guru11-1.jpeg","kegiatan_img/hari-guru11-2.jpeg","kegiatan_img/hari-guru11-3.jpeg"]},
+ {judul:"Bagi Rapot Kelas 11", tgl:"2025-05-03", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Penutup kelas 11", foto:["kegiatan_img/bagi-raport11-1.jpeg","kegiatan_img/bagi-raport11-2.jpeg"]},
+ {judul:"Liwet part 1", tgl:"2025-08-23", lokasi:"Rumah Sigit", jenis:"Makan", cerita:"Cerita tipis-tipis, mukbang tebal-tebal loh ya.", foto:["kegiatan_img/liwet-part1-1.jpeg", "kegiatan_img/liwet-part1-2.jpeg", "kegiatan_img/liwet-part1-3.jpeg"]},
+ {judul:"Absensi Bahasa Sunda", tgl:"2025-08-23", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Jangan lupa absen sama buat tugas video nya ya", foto:["kegiatan_img/absen-sunda.jpeg"]},
+ {judul:"Mantai", tgl:"2026-03-07", lokasi:"Pantai Sindangkerta", jenis:"Liburan", cerita:"Mencoba melawan hukum Wacana", foto:["kegiatan_img/pantai.jpeg"]},
+ {judul:"Liwet part 2", tgl:"2025-08-23", lokasi:"Rumah Sigit", jenis:"Makan", cerita:"Kenapa gak full member ya?", foto:["kegiatan_img/liwet-part2.jpeg"]},
+ {judul:"Fotbar Guru Mapel", tgl:"2025-08-23", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Cukup ceritanya yang usai, kenangannya abadi di foto", foto:["kegiatan_img/bu-atin-1.jpeg", "kegiatan_img/bu-atin-2.jpeg"]},
+ {judul:"Bagi Rapot Kelas 12", tgl:"2025-08-23", lokasi:"SMAN 1 Karangnunggal", jenis:"Sekolah", cerita:"Loh sudah selesai ya masa sma nya?", foto:["kegiatan_img/bagi-raport12-1.jpeg", "kegiatan_img/bagi-raport12-2.jpeg", "kegiatan_img/bagi-raport12-3.jpeg"]},
 ];
 /* ============================= */
 
